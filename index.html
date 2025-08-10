@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Singing Pushups - What They Don't Want You To Know</title>
+  <style>
+    @keyframes flicker {
+      0% { opacity: 0.9; }
+      5% { opacity: 0.6; }
+      10% { opacity: 0.8; }
+      15% { opacity: 0.3; }
+      20% { opacity: 1; }
+      100% { opacity: 0.95; }
+    }
+    
+    @keyframes breathe {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.01); }
+      100% { transform: scale(1); }
+    }
+    
+    @keyframes glitch {
+      0% { transform: translateX(0); }
+      5% { transform: translateX(-3px); }
+      10% { transform: translateX(3px); }
+      15% { transform: translateX(0); }
+      20% { transform: skewX(2deg); }
+      25% { transform: skewX(-1deg); }
+      30% { transform: skewX(0); }
+      100% { transform: translateX(0); }
+    }
+    
+    @keyframes shadow-pulse {
+      0% { text-shadow: 0 0 5px rgba(200, 0, 0, 0.5); }
+      50% { text-shadow: 0 0 15px rgba(200, 0, 0, 0.8), 0 0 25px rgba(200, 0, 0, 0.6); }
+      100% { text-shadow: 0 0 5px rgba(200, 0, 0, 0.5); }
+    }
+    
+    @keyframes static {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 100% 100%; }
+    }
+    
+    @keyframes eyes {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+      100% { transform: translateY(0); }
+    }
+    
+    @keyframes distorted {
+      0% { transform: scaleX(1) scaleY(1); }
+      25% { transform: scaleX(0.98) scaleY(1.02); }
+      50% { transform: scaleX(1.02) scaleY(0.98); }
+      75% { transform: scaleX(0.99) scaleY(1.01); }
+      100% { transform: scaleX(1) scaleY(1); }
+    }
+
+    body {
+      font-family: 'Courier New', monospace;
+      margin: 0; 
+      padding: 0;
+      color: #e0e0e0;
+      min-height: 100vh;
+      display: flex; 
+      flex-direction: column;
+      background: #0a0a0a;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(60, 10, 30, 0.3) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(10, 30, 60, 0.3) 0%, transparent 20%),
+        linear-gradient(to bottom, #0a0a0a, #050505);
+      position: relative;
+      overflow-x: hidden;
+      animation: flicker 10s infinite, breathe 8s infinite ease-in-out;
+    }
+
+    /* Static overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; 
+      left: 0;
+      width: 100vw; 
+      height: 100vh;
+      background-image: 
+        linear-gradient(rgba(20, 20, 20, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(20, 20, 20, 0.1) 1px, transparent 1px);
+      background-size: 20px 20px;
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: -1;
+      animation: static 30s linear infinite;
+    }
+
+    /* Hidden eyes in background */
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0; 
+      left: 0;
+      width: 100vw; 
+      height: 100vh;
+      background:
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="15" fill="%23222" stroke="%23400" stroke-width="3"/><circle cx="40" cy="45" r="5" fill="%23aaa"/></svg>') 15% 25% no-repeat,
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="12" fill="%23222" stroke="%23400" stroke-width="3"/><circle cx="40" cy="45" r="4" fill="%23aaa"/></svg>') 85% 75% no-repeat,
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="10" fill="%23222" stroke="%23400" stroke-width="3"/><circle cx="40" cy="45" r="3" fill="%23aaa"/></svg>') 50% 10% no-repeat;
+      background-size: 60px 60px, 45px 45px, 30px 30px;
+      opacity: 0.1;
+      pointer-events: none;
+      z-index: -1;
+      animation: eyes 8s infinite ease-in-out;
+    }
+
+    header {
+      background: rgba(20, 5, 10, 0.85);
+      color: #e0a0a0;
+      padding: 2rem 1rem;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(100, 0, 0, 0.3);
+      backdrop-filter: blur(5px);
+      position: relative; 
+      z-index: 1;
+      border-bottom: 1px solid #500;
+      animation: glitch 20s infinite;
+    }
+
+    header h1 {
+      margin: 0 0 0.5rem;
+      font-size: 2.8rem;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      animation: shadow-pulse 6s infinite;
+      position: relative;
+    }
+
+    header h1::after {
+      content: "?";
+      position: absolute;
+      font-size: 3.5rem;
+      top: -10px;
+      right: -30px;
+      color: rgba(200, 0, 0, 0.5);
+    }
+
+    header p {
+      font-size: 1.3rem;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+
+    main {
+      flex-grow: 1;
+      max-width: 900px;
+      margin: 3rem auto 4rem;
+      padding: 2rem 2rem 3rem;
+      background: rgba(20, 10, 15, 0.7);
+      border-radius: 4px;
+      box-shadow: 0 10px 30px rgba(50, 0, 0, 0.3);
+      position: relative;
+      z-index: 1;
+      border: 1px solid #400;
+      animation: distorted 15s infinite;
+    }
+
+    main::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #a00, transparent);
+      box-shadow: 0 0 10px #a00;
+    }
+
+    section {
+      margin-bottom: 3.5rem;
+      position: relative;
+    }
+
+    h2 {
+      color: #e0a0a0;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      border-bottom: 1px solid #500;
+      padding-bottom: 0.5rem;
+      position: relative;
+      animation: glitch 25s infinite;
+    }
+
+    h2::after {
+      content: ".";
+      color: #a00;
+      font-size: 2.5rem;
+      position: absolute;
+      right: -10px;
+      bottom: -15px;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      max-width: 750px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: justify;
+      position: relative;
+    }
+
+    p:hover {
+      text-shadow: 0 0 3px rgba(200, 100, 100, 0.5);
+    }
+
+    strong {
+      color: #e0a0a0;
+      text-shadow: 0 0 5px rgba(200, 0, 0, 0.3);
+    }
+
+    /* Image demo styling */
+    .image-demo {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      perspective: 800px;
+    }
+
+    .image-demo img {
+      width: 280px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 2px;
+      box-shadow: 0 6px 20px rgba(100, 0, 0, 0.6);
+      transition: transform 0.4s ease, filter 0.4s ease;
+      cursor: pointer;
+      filter: grayscale(60%) contrast(120%) brightness(90%);
+      border: 1px solid #500;
+    }
+    .image-demo img:hover {
+      transform: scale(1.05) rotateY(5deg);
+      filter: grayscale(30%) contrast(130%) brightness(100%);
+      box-shadow: 0 0 20px rgba(200, 0, 0, 0.8);
+    }
+    
+    .image-demo img:nth-child(2) {
+      transform: rotate(1deg);
+    }
+    
+    .image-demo img:nth-child(3) {
+      transform: rotate(-1deg);
+    }
+
+    /* Graph container */
+    .graph-box {
+      background: rgba(30, 10, 15, 0.8);
+      border-radius: 4px;
+      padding: 1rem 1.5rem 2rem;
+      box-shadow: 0 6px 18px rgba(100, 0, 0, 0.4);
+      max-width: 500px;
+      margin: 1rem auto 2rem;
+      text-align: center;
+      border: 1px solid #500;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .graph-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #a00, transparent);
+    }
+
+    svg {
+      max-width: 100%;
+      height: 220px;
+      margin-bottom: 0.5rem;
+      filter: drop-shadow(0 0 5px rgba(200, 0, 0, 0.3));
+    }
+
+    .bar {
+      transition: fill 0.3s ease;
+    }
+
+    .bar:hover {
+      fill: #a00 !important;
+    }
+
+    /* Testimonials section */
+    .testimonials {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .testimonial-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .testimonial {
+      background: rgba(40, 15, 20, 0.8);
+      border-radius: 4px;
+      padding: 1.8rem 1.5rem;
+      box-shadow: 0 4px 15px rgba(100, 0, 0, 0.4);
+      flex: 1 1 280px;
+      max-width: 300px;
+      font-style: italic;
+      position: relative;
+      border: 1px solid #500;
+      transition: transform 0.3s ease;
+    }
+    
+    .testimonial:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(200, 0, 0, 0.5);
+    }
+
+    .testimonial::before {
+      content: "“";
+      font-size: 3rem;
+      color: #a00;
+      position: absolute;
+      top: 10px;
+      left: 20px;
+      opacity: 0.3;
+      font-family: serif;
+    }
+
+    .testimonial p {
+      margin: 0 0 1.3rem;
+      font-size: 1.05rem;
+      color: #e0b0b0;
+      text-align: left;
+    }
+
+    .testimonial .author {
+      font-weight: 700;
+      font-style: normal;
+      color: #e0a0a0;
+      text-align: right;
+      opacity: 0.8;
+    }
+
+    /* Call to action button */
+    .cta-button {
+      display: inline-block;
+      background: linear-gradient(45deg, #500, #300);
+      color: #e0a0a0;
+      padding: 1.25rem 2.7rem;
+      border-radius: 2px;
+      font-weight: 600;
+      font-size: 1.25rem;
+      text-decoration: none;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 7px 22px rgba(100, 0, 0, 0.6);
+      margin: 0 auto;
+      display: block;
+      max-width: 280px;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: 1px solid #a00;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .cta-button::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(200, 0, 0, 0.2), transparent);
+      transform: rotate(45deg);
+      transition: transform 0.6s ease;
+    }
+    
+    .cta-button:hover::before {
+      transform: rotate(45deg) translate(50%, 50%);
+    }
+
+    .cta-button:hover {
+      background: linear-gradient(45deg, #600, #400);
+      box-shadow: 0 9px 30px rgba(200, 0, 0, 0.85);
+    }
+
+    /* Happy readers section */
+    .happy-readers {
+      max-width: 900px;
+      margin: 2rem auto 3rem;
+      background: rgba(40, 15, 20, 0.8);
+      border-radius: 4px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 6px 22px rgba(100, 0, 0, 0.5);
+      text-align: center;
+      position: relative;
+      overflow: visible;
+      border: 1px solid #500;
+    }
+    
+    .happy-readers::after {
+      content: "THEY ARE WATCHING";
+      position: absolute;
+      bottom: -25px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: #a00;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      opacity: 0.7;
+    }
+
+    .happy-readers h2 {
+      color: #e0a0a0;
+      margin-bottom: 1rem;
+    }
+
+    .happy-readers p {
+      font-weight: 700;
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      color: #e0b0b0;
+      text-align: center;
+    }
+
+    .happy-faces {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .happy-face {
+      width: 140px;
+      height: 140px;
+      background: #1a0a0a;
+      border-radius: 50%;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      cursor: default;
+      transition: transform 0.3s ease;
+      border: 1px solid #500;
+      overflow: hidden;
+    }
+
+    .happy-face:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 24px rgba(200, 0, 0, 0.6);
+    }
+    
+    .happy-face:hover img {
+      filter: hue-rotate(90deg) brightness(120%);
+    }
+
+    .happy-face img {
+      width: 110px;
+      height: 110px;
+      user-select: none;
+      pointer-events: none;
+      transition: filter 0.4s ease;
+    }
+    
+    .happy-face:nth-child(2) img {
+      filter: grayscale(100%) contrast(150%) brightness(70%);
+    }
+    
+    .happy-face:nth-child(3) img {
+      filter: sepia(100%) contrast(150%) brightness(80%);
+    }
+    
+    .hidden-message {
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: #a00;
+      font-size: 0.8rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .happy-face:hover .hidden-message {
+      opacity: 1;
+    }
+    
+    /* Audio player styling */
+    audio {
+      width: 100%;
+      max-width: 400px;
+      margin: 1rem auto;
+      display: block;
+      filter: sepia(50%) hue-rotate(-30deg) contrast(150%);
+    }
+    
+    audio::-webkit-media-controls-panel {
+      background: rgba(40, 15, 20, 0.8);
+      border: 1px solid #500;
+    }
+    
+    /* Footer styling */
+    footer {
+      background: rgba(10, 5, 7, 0.9);
+      color: #a07070;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      border-top: 1px solid #500;
+      position: relative;
+    }
+    
+    footer::before {
+      content: "DO NOT RESIST";
+      position: absolute;
+      top: -30px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: #a00;
+      font-size: 0.9rem;
+      letter-spacing: 3px;
+      opacity: 0.7;
+    }
+    
+    /* Distortion effect */
+    .distortion {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+      background: 
+        radial-gradient(circle, transparent 20%, rgba(0, 0, 0, 0.1) 20%, rgba(0, 0, 0, 0.1) 80%, transparent 80%, transparent),
+        radial-gradient(circle, transparent 20%, rgba(0, 0, 0, 0.1) 20%, rgba(0, 0, 0, 0.1) 80%, transparent 80%, transparent);
+      background-size: 100px 100px;
+      background-position: 0 0, 50px 50px;
+      opacity: 0.05;
+      animation: static 20s linear infinite;
+    }
+    
+    /* Hidden text */
+    .hidden-text {
+      position: absolute;
+      color: rgba(200, 0, 0, 0.1);
+      font-size: 0.7rem;
+      z-index: -1;
+      user-select: none;
+    }
+    
+    /* Glitch text effect */
+    .glitch {
+      position: relative;
+    }
+    
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    
+    .glitch::before {
+      left: 2px;
+      text-shadow: -2px 0 #0ff;
+      clip: rect(44px, 450px, 56px, 0);
+      animation: glitch-anim 5s infinite linear alternate-reverse;
+    }
+    
+    .glitch::after {
+      left: -2px;
+      text-shadow: -2px 0 #f0f;
+      clip: rect(44px, 450px, 56px, 0);
+      animation: glitch-anim2 5s infinite linear alternate-reverse;
+    }
+    
+    @keyframes glitch-anim {
+      0% { clip: rect(42px, 9999px, 44px, 0); }
+      5% { clip: rect(12px, 9999px, 59px, 0); }
+      10% { clip: rect(48px, 9999px, 29px, 0); }
+      15% { clip: rect(42px, 9999px, 73px, 0); }
+      20% { clip: rect(63px, 9999px, 27px, 0); }
+      25% { clip: rect(34px, 9999px, 55px, 0); }
+      30% { clip: rect(86px, 9999px, 73px, 0); }
+      35% { clip: rect(20px, 9999px, 20px, 0); }
+      40% { clip: rect(26px, 9999px, 60px, 0); }
+      45% { clip: rect(25px, 9999px, 66px, 0); }
+      50% { clip: rect(57px, 9999px, 98px, 0); }
+      55% { clip: rect(5px, 9999px, 46px, 0); }
+      60% { clip: rect(82px, 9999px, 31px, 0); }
+      65% { clip: rect(54px, 9999px, 27px, 0); }
+      70% { clip: rect(28px, 9999px, 99px, 0); }
+      75% { clip: rect(45px, 9999px, 69px, 0); }
+      80% { clip: rect(23px, 9999px, 85px, 0); }
+      85% { clip: rect(54px, 9999px, 84px, 0); }
+      90% { clip: rect(45px, 9999px, 47px, 0); }
+      95% { clip: rect(37px, 9999px, 40px, 0); }
+      100% { clip: rect(73px, 9999px, 99px, 0); }
+    }
+    
+    @keyframes glitch-anim2 {
+      0% { clip: rect(65px, 9999px, 100px, 0); }
+      5% { clip: rect(52px, 9999px, 74px, 0); }
+      10% { clip: rect(79px, 9999px, 85px, 0); }
+      15% { clip: rect(75px, 9999px, 5px, 0); }
+      20% { clip: rect(67px, 9999px, 61px, 0); }
+      25% { clip: rect(14px, 9999px, 79px, 0); }
+      30% { clip: rect(1px, 9999px, 66px, 0); }
+      35% { clip: rect(86px, 9999px, 30px, 0); }
+      40% { clip: rect(23px, 9999px, 98px, 0); }
+      45% { clip: rect(85px, 9999px, 72px, 0); }
+      50% { clip: rect(71px, 9999px, 75px, 0); }
+      55% { clip: rect(2px, 9999px, 48px, 0); }
+      60% { clip: rect(30px, 9999px, 16px, 0); }
+      65% { clip: rect(59px, 9999px, 50px, 0); }
+      70% { clip: rect(41px, 9999px, 62px, 0); }
+      75% { clip: rect(2px, 9999px, 82px, 0); }
+      80% { clip: rect(47px, 9999px, 73px, 0); }
+      85% { clip: rect(3px, 9999px, 27px, 0); }
+      90% { clip: rect(26px, 9999px, 55px, 0); }
+      95% { clip: rect(42px, 9999px, 97px, 0); }
+      100% { clip: rect(38px, 9999px, 49px, 0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="distortion"></div>
+  
+  <!-- Hidden unsettling messages -->
+  <div class="hidden-text" style="top: 10%; left: 5%;">they can hear you</div>
+  <div class="hidden-text" style="top: 30%; left: 80%;">don't look behind you</div>
+  <div class="hidden-text" style="top: 70%; left: 15%;">it's not just exercise</div>
+  <div class="hidden-text" style="top: 90%; left: 75%;">they are always watching</div>
+  
+  <header>
+    <h1 class="glitch" data-text="Singing Pushups">Singing Pushups</h1>
+    <p>Burn More Calories & Discover What Lies Beneath</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Why Combine Singing with Pushups?</h2>
+      <p>
+        Singing while doing pushups <strong>activates dormant pathways</strong> in your mind and body. The forced breathing patterns synchronize with muscle contractions in ways that <strong>traditional science cannot explain</strong>. Participants report hearing <strong>echoes of other voices</strong> during sessions, suggesting deeper connections.
+      </p>
+    </section>
+
+    <section>
+      <h2>Workout Demonstration</h2>
+      <div class="image-demo" aria-label="Workout demonstration images">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=180&w=280&ixid=MnwxfDB8MXxyYW5kb218MHx8dW5jYW5ueXx8fHx8fDE3MTYzMTE0ODM&ixlib=rb-4.0.3&q=80" alt="Person preparing to do pushups while singing" />
+        <img src="https://images.unsplash.com/photo-1518607692850-8f7b6a1a0f1f?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=180&w=280&ixid=MnwxfDB8MXxyYW5kb218MHx8dW5zZXR0bGluZ3x8fHx8fDE3MTYzMTE0ODM&ixlib=rb-4.0.3&q=80" alt="Person doing pushup with open mouth singing" />
+        <img src="https://images.unsplash.com/photo-1519052537078-e6302a4968d4?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=180&w=280&ixid=MnwxfDB8MXxyYW5kb218MHx8ZGlzdG9ydGVkfHx8fHx8fDE3MTYzMTE0ODM&ixlib=rb-4.0.3&q=80" alt="Person finishing pushup while singing" />
+      </div>
+    </section>
+
+    <section>
+      <h2>Weight Loss Benefits Graph</h2>
+      <div class="graph-box" aria-label="Calories burned comparison graph">
+        <h3>Calories Burned? Or Something Else?</h3>
+        <svg viewBox="0 0 320 220" role="img" aria-labelledby="graphTitle graphDesc" >
+          <title id="graphTitle">Calories Burned Comparison</title>
+          <desc id="graphDesc">Data that doesn't quite add up</desc>
+          <line x1="40" y1="200" x2="280" y2="200" stroke="#aaa" stroke-width="2"/>
+          <line x1="40" y1="150" x2="280" y2="150" stroke="#444" stroke-width="1" stroke-dasharray="5,5"/>
+          <line x1="40" y1="100" x2="280" y2="100" stroke="#444" stroke-width="1" stroke-dasharray="5,5"/>
+
+          <!-- Distorted bars -->
+          <rect x="60" y="130" width="40" height="70" class="bar" style="fill:#a00; opacity: 0.7;" />
+          <rect x="140" y="180" width="40" height="20" class="bar" style="fill:#800; opacity: 0.5;" />
+          <rect x="220" y="160" width="40" height="40" class="bar" style="fill:#600; opacity: 0.6;" />
+          
+          <!-- Distorting lines -->
+          <path d="M60,130 L80,120 L100,140 L100,200" stroke="#a00" fill="none" stroke-width="2" stroke-dasharray="3,3"/>
+          <path d="M140,180 L160,170 L180,190 L180,200" stroke="#800" fill="none" stroke-width="2" stroke-dasharray="3,3"/>
+          <path d="M220,160 L240,150 L260,170 L260,200" stroke="#600" fill="none" stroke-width="2" stroke-dasharray="3,3"/>
+
+          <text x="80" y="215" font-family="Arial" font-size="14" fill="#aaa" text-anchor="middle">Pushups</text>
+          <text x="160" y="215" font-family="Arial" font-size="14" fill="#aaa" text-anchor="middle">Singing</text>
+          <text x="240" y="215" font-family="Arial" font-size="14" fill="#aaa" text-anchor="middle">Singpush</text>
+
+          <text x="10" y="140" font-family="Arial" font-size="12" fill="#aaa" transform="rotate(-90 10,140)" text-anchor="middle">Energy Lost?</text>
+        </svg>
+      </div>
+    </section>
+
+    <section>
+      <h2>Important: You ONLY Benefit If...</h2>
+      <p><strong>...you sing the CORRECT sequences from our exclusive lyrics printout.</strong></p>
+      <p>Our proprietary patterns contain <strong>frequencies that resonate with hidden biological rhythms</strong>. Without these specific sequences, the practice may have <strong>unpredictable effects</strong>.</p>
+      <p>Early adopters who deviated from the script reported <strong>hearing whispers</strong> and experiencing <strong>time dilation</strong> during sessions.</p>
+    </section>
+
+    <section class="happy-readers" aria-label="Very happy people reading the lyrics printout">
+      <h2>Look How VERY Happy Our Customers Are</h2>
+      <p>Our customers report profound experiences with the lyrics printout. Notice their expressions.</p>
+      <div class="happy-faces">
+        <div class="happy-face" title="Happy reader 1">
+          <img src="https://i.imgur.com/jbVeuXx.png" alt="Smiling face 1" />
+          <div class="hidden-message">help me</div>
+        </div>
+        <div class="happy-face" title="Happy reader 2">
+          <img src="https://i.imgur.com/6QLvQYk.png" alt="Smiling face 2" />
+          <div class="hidden-message">it's inside</div>
+        </div>
+        <div class="happy-face" title="Happy reader 3">
+          <img src="https://i.imgur.com/MKZADc0.png" alt="Smiling face 3" />
+          <div class="hidden-message">don't stop</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Demo Song to Sing Along</h2>
+      <audio controls preload="none" aria-label="Demo song audio player">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg" />
+        Your browser does not support the audio element.
+      </audio>
+      <p>
+        <em>Breathe in, breathe out, push and strain,<br/>
+        Feel the rhythm in your brain.<br/>
+        Down you go, then rise again,<br/>
+        Hear the voices in the rain...</em>
+      </p>
+      <p>
+        <em>Muscles burn and voices blend,<br/>
+        On this path there is no end.<br/>
+        Join the chorus, don't pretend,<br/>
+        Your transformation will ascend.</em>
+      </p>
+    </section>
+
+    <section>
+      <h2>What Our Clients Say</h2>
+      <div class="testimonials" aria-label="Client testimonials">
+        <div class="testimonial-cards">
+          <div class="testimonial" tabindex="0">
+            <p>After three sessions, I noticed shadows moving differently. The calories melted away but so did my sense of time. I can't stop now.</p>
+            <div class="author">— Jenny R.</div>
+          </div>
+          <div class="testimonial" tabindex="0">
+            <p>My lung capacity increased but so did the whispers. At first I thought it was just the blood rushing, but now I recognize the patterns.</p>
+            <div class="author">— Marco L.</div>
+          </div>
+          <div class="testimonial" tabindex="0">
+            <p>The printout changed everything. The symbols resonate with something deep within. My posture improved but my dreams... they're different now.</p>
+            <div class="author">— Sophie M.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>How To Begin</h2>
+      <p>
+        1. <strong>Obtain</strong> our exclusive lyrics printout.<br />
+        2. Prepare a quiet space where you won't be interrupted.<br />
+        3. Begin with regular pushups while chanting the sequences.<br />
+        4. Synchronize your breathing with the symbols.<br />
+        5. Increase repetitions gradually as the connection strengthens.<br />
+        6. <strong>Do not stop</strong> mid-session. Complete the sequence.<br />
+        7. Record any unusual experiences in the provided journal.
+      </p>
+    </section>
+
+    <section style="text-align: center; position: relative;">
+      <div style="position: absolute; top: -20px; left: 0; right: 0; text-align: center; color: #a00; font-size: 0.9rem;">IT'S THE ONLY WAY</div>
+      <a href="#start" class="cta-button">Obtain the Lyrics Printout</a>
+      <div style="margin-top: 1rem; font-size: 0.9rem; color: #a07070; opacity: 0.8;">Disclaimer: Results may vary. Some experiences cannot be undone.</div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 Singing Pushups. All rights reserved. What is seen cannot be unseen.
+  </footer>
+</body>
+</html>
